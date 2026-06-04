@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yara Mohamed | Front-End Developer Portfolio</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- General Styles --- */
+        :root {
+            --primary-color: #1e3a5f;
+            --accent-color: #D4AF37;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent-color);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--accent-color);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        /* --- Header / Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .hero img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* --- About & Skills --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tags span {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Featured Projects --- */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 58, 95, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-link {
+            padding: 0.6rem 1.2rem;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-link:hover {
+            background: var(--white);
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .project-tags span {
+            padding: 0.3rem 0.8rem;
+            background: #f0f0f0;
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* --- Other Sections --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .info-card i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+        }
+
+        .stat-item p {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* --- Contact Form --- */
+        .contact {
+            text-align: center;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .contact h2 {
+            color: var(--white);
+        }
+
+        .contact-form-container {
+            max-width: 700px;
+            margin: 2rem auto 0;
+            background: rgba(255,255,255,0.08);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(2px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--accent-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: none;
+            border-radius: 12px;
+            background: var(--white);
+            color: var(--primary-color);
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            box-shadow: 0 0 0 3px var(--accent-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-btn {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 0.9rem 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .contact-btn:hover {
+            background: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .form-feedback {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #d4edda;
+            background: rgba(0,0,0,0.3);
+            padding: 0.6rem;
+            border-radius: 30px;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .whatsapp-float i {
+            font-size: 1.6rem;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+            background-color: #128C7E;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        /* Contact Info Cards */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-item h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-item a, .contact-item p {
+            color: var(--white);
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #152a45;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-color);
+        }
+
+        .footer-contact {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .footer-contact a {
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-contact i {
+            margin-right: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .footer-contact {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .whatsapp-float {
+                bottom: 20px;
+                left: 20px;
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <img src="IMG-20250727-WA0004.jpg" alt="Yara Mohamed">
+        <h1>Yara Mohamed Sayed Ali</h1>
+        <p>Front-End Developer | IT Student</p>
+        <p style="font-size: 1rem; max-width: 600px; margin: 0 auto 2rem;">
+            Building modern web experiences and preparing for a global career in technology.
+        </p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn">View Projects</a>
+<a href="Yara_Mohamed_CV.pdf.pdf" target="_blank" class="btn btn-outline">Download CV</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+    </header>
+
+    <!-- About & Skills Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-grid">
+            <div>
+                <p>I am an IT student from Egypt with experience in HTML, CSS, and Python. I am currently learning JavaScript and expanding my knowledge in modern web development. I enjoy creating responsive websites, solving problems through code, and continuously improving my technical skills. My goal is to pursue higher education in Computer Science and build a successful career as a Software Developer.</p>
+            </div>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
+                    <div class="skill-tags">
+                        <span>HTML5</span><span>CSS3</span><span>Responsive Design</span><span>UI/UX Fundamentals</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Programming</h3>
+                    <div class="skill-tags">
+                        <span>Python</span><span>JavaScript (Learning)</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools"></i> Tools</h3>
+                    <div class="skill-tags">
+                        <span>Git</span><span>GitHub</span><span>VS Code</span><span>Microsoft Office</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section (تم إصلاح الخطأ - إزالة التكرار) -->
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="html-css">HTML/CSS</button>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1: Al-Hayat -->
+            <div class="project-card" data-category="html-css">
+                <div class="project-image">
+                    <img src="الحياة.png" alt="Al-Hayat Landing Page">
+                    <div class="project-overlay">
+                        <a href="https://sia9-design.github.io/121/" target="_blank" class="project-link">
+                            <i class="fas fa-external-link-alt"></i> Live Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>Al-Hayat — Lifestyle Landing Page</h3>
+                    <p>Al-Hayah Training Center Website
+<hr>
+Developed a comprehensive educational platform for a training center, featuring a modern interface, responsive design, and structured content presentation. The website was designed to improve accessibility to educational services while providing an engaging and user-friendly experience. This project demonstrates strong front-end development skills, responsive design implementation, and the ability to create professional solutions for educational organizations.
+<hr>
+<br>
+Technologies Used:
+<br>HTML5, CSS3, Responsive Design, UI/UX Fundamentals
+</p>
+                    <div class="project-tags">
+                        <span>HTML5</span><span>CSS3</span><span>Responsive</span><span>Lifestyle</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: KaiFood -->
+            <div class="project-card" data-category="html-css">
+                <div class="project-image">
+                    <img src="كايفود.png" alt="KaiFood Website">
+                    <div class="project-overlay">
+                        <a href="https://sia9-design.github.io/-97/" target="_blank" class="project-link">
+                            <i class="fas fa-external-link-alt"></i> Live Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>KaiFood — Restaurant Website</h3>
+                    <p>Kaifood Restaurant Website 
+                        <hr>
+Developed a modern restaurant website with a visually appealing interface designed to showcase food products and restaurant services. Implemented responsive design principles to ensure seamless performance across different screen sizes while maintaining usability, accessibility, and aesthetic consistency. The project demonstrates strong front-end development fundamentals and attention to user experience.
+<hr>
+<br>
+Technologies Used:
+<br>HTML5, CSS3, Responsive Design, UI/UX Principles
+</p>
+                    <div class="project-tags">
+                        <span>HTML5</span><span>CSS3</span><span>UI/UX</span><span>Restaurant</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Ward (Flowers) - تم إصلاح هذا الكارد بالكامل -->
+            <div class="project-card" data-category="html-css">
+                <div class="project-image">
+                    <img src="ورد.png" alt="Ward Flowers Shop">
+                    <div class="project-overlay">
+                        <a href="https://sia9-design.github.io/-43/" target="_blank" class="project-link">
+                            <i class="fas fa-external-link-alt"></i> Live Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>Ward — Online Flower Shop</h3>
+                                        <p>Sarling Flower Store <hr>
+
+Designed and developed a modern flower catalog website featuring organized product collections, responsive layouts, and visually engaging interfaces. The project emphasizes user-centered design principles, aesthetic presentation, and accessibility while providing a seamless browsing experience across desktop and mobile devices.
+<hr>
+<br>Technologies Used:<br>
+HTML5, CSS3, Responsive Web Design
+</p>
+                    <div class="project-tags">
+                        <span>HTML5</span><span>CSS3</span><span>E-commerce</span><span>Floral Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education, Languages & Goals -->
+    <section id="details">
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Education</h3>
+                <p>Commercial Secondary School Graduate (2023)<br><strong>Grade: 83.5%</strong></p>
+                <p style="margin-top: 10px;">Currently Studying: <strong>Information Technology (IT)</strong></p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-language"></i>
+                <h3>Languages</h3>
+                <p>🇪🇬 Arabic: <strong>Native</strong></p>
+                <p>🇬🇧 English: <strong>Intermediate</strong></p>
+                <p>🇰🇷 Korean: <strong>Intermediate</strong></p>
+                <p>🇨🇳 Chinese: <strong>Beginner</strong></p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-bullseye"></i>
+                <h3>Career Goals</h3>
+                <p>To become a professional Software Developer, continue improving technical skills, and pursue higher education in Computer Science through international scholarship opportunities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitHub Activity Stats -->
+    <section id="stats">
+        <h2>GitHub Activity</h2>
+        <div class="stats-grid">
+            <div class="stat-item"><h3>+8</h3><p>Repositories</p></div>
+            <div class="stat-item"><h3>+42</h3><p>Commits (2025)</p></div>
+            <div class="stat-item"><h3>5+</h3><p>Projects Completed</p></div>
+            <div class="stat-item"><h3>3+</h3><p>Technologies</p></div>
+            <div class="stat-item"><h3>100+</h3><p>Code Hours</p></div>
+        </div>
+    </section>
+
+    <!-- Contact Section with Form & WhatsApp Button -->
+    <section id="contact" class="contact">
+        <h2>Get In Touch</h2>
+        <p style="margin-bottom: 1.5rem;">I'm currently open to new opportunities and collaborations. Feel free to reach out!</p>
+        
+        <!-- Contact Info Cards -->
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <h4>Email</h4>
+                <a href="mailto:swly9351@gmail.com">swly9351@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <h4>Phone</h4>
+                <a href="tel:+201127359396">+20 1127359396</a>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Location</h4>
+                <p>Egypt</p>
+            </div>
+        </div>
+
+        <!-- Form: Name, Email, Message -->
+        <div class="contact-form-container">
+            <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Send a Message</h3>
+            <form id="portfolioContactForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i>  (Name)</label>
+                    <input type="text" id="formName" placeholder="أدخل اسمك بالكامل" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> (Email)</label>
+                    <input type="email" id="formEmail" placeholder="example@domain.com" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-pen-alt"></i>   (Your Message)</label>
+                    <textarea id="formMessage" placeholder="اكتب رسالتك هنا ..." required></textarea>
+                </div>
+                <button type="submit" class="btn contact-btn"><i class="fas fa-paper-plane"></i> إرسال الرسالة</button>
+                <div id="formFeedbackMsg" class="form-feedback"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p> Yara Mohamed Sayed Ali — Front-End Developer Portfolio</p>
+        <div class="footer-contact">
+            <a href="mailto:swly9351@gmail.com"><i class="fas fa-envelope"></i> swly9351@gmail.com</a>
+            <a href="https://wa.me/201127359396"><i class="fab fa-whatsapp"></i> +20 1127359396</a>
+            <a href="#"><i class="fas fa-map-marker-alt"></i> Egypt</a>
+        </div>
+        <div style="margin-top: 1rem; font-size: 1.5rem;">
+            <a href="https://github.com/sia9-design" target="_blank" style="margin: 0 10px;"><i class="fab fa-github"></i></a>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/201127359396?text=Hello%20Yara%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20connect!" 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i> <span>WhatsApp Me</span>
+    </a>
+
+    <script>
+        // Project Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                const filterValue = button.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeIn 0.5s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+       // Download CV (PDF)
+document.getElementById('downloadCvBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const link = document.createElement('a');
+    link.href = 'Yara_Mohamed_CV.pdf';
+    link.download = 'Yara_Mohamed_CV.pdf';
+    link.click();
+});
+
+        // Contact Form Handler
+        const contactForm = document.getElementById('portfolioContactForm');
+        const feedbackDiv = document.getElementById('formFeedbackMsg');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('formName').value.trim();
+            const email = document.getElementById('formEmail').value.trim();
+            const message = document.getElementById('formMessage').value.trim();
+            
+            if (!name || !email || !message) {
+                feedbackDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> الرجاء ملء جميع الحقول (الاسم، البريد الإلكتروني، الرسالة).';
+                feedbackDiv.style.color = "#ffb3b3";
+                setTimeout(() => { feedbackDiv.innerHTML = ''; feedbackDiv.style.color = "#d4edda"; }, 4000);
+                return;
+            }
+            
+            console.log(`New message from ${name} (${email}): ${message}`);
+            feedbackDiv.innerHTML = `<i class="fas fa-check-circle"></i> شكراً لك ${name}! تم إرسال رسالتك بنجاح. سأتواصل معك قريباً.`;
+            feedbackDiv.style.color = "#d4edda";
+            contactForm.reset();
+            setTimeout(() => {
+                feedbackDiv.innerHTML = '';
+            }, 5000);
+        });
+
+        // Ensure all project cards are visible initially
+        projectCards.forEach(card => card.style.display = 'block');
+    </script>
+</body>
+</html>
